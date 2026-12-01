@@ -13,7 +13,9 @@ require 'rspec_pretty_html_reporter/parallel'
 class RspecPrettyHtmlReporter < RSpec::Core::Formatters::BaseFormatter
   include Helpers
   include ERB::Util
-  DEFAULT_REPORT_PATH = File.join(Bundler.root, 'reports', Time.now.strftime('%Y%m%d-%H%M%S'))
+  # Relative to the working directory, so the reporter works without Bundler loaded. A run from a
+  # subdirectory writes its report there rather than at the Gemfile.
+  DEFAULT_REPORT_PATH = File.join(Dir.pwd, 'reports', Time.now.strftime('%Y%m%d-%H%M%S'))
   REPORT_PATH = ENV['REPORT_PATH'] || DEFAULT_REPORT_PATH
 
   SCREENRECORD_DIR = File.join(REPORT_PATH, 'screenrecords')
