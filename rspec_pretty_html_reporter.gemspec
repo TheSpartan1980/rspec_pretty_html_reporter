@@ -28,5 +28,7 @@ Gem::Specification.new do |spec|
   spec.add_development_dependency('rdoc', '>= 6.4', '< 9')
   spec.add_development_dependency('rspec', '>= 3.11', '< 4.0')
   spec.add_development_dependency('turnip', '>= 2.0.2')
-  spec.add_development_dependency('selenium-webdriver', '>= 4.16.0')
+  # 4.40 and later use Ruby 3.4 syntax (anonymous ** forwarded inside a block) while still
+  # declaring required_ruby_version >= 3.3, so they fail to parse on the 3.3 the gem supports.
+  spec.add_development_dependency('selenium-webdriver', '>= 4.16.0', '< 4.40')
 end
