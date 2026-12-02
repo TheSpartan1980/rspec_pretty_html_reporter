@@ -2,6 +2,7 @@
 
 - The default report path is now relative to the working directory (`Dir.pwd`) instead of the Bundler root, and `bundler` is no longer a runtime dependency, so the reporter loads in a process that never ran `bundle exec`. A run started from a subdirectory now writes its report there rather than beside the `Gemfile`
 - The gem's file list is built from the tree instead of `git ls-files`, so a gem built from a tarball or any copy without `.git` contains `lib/`, `templates/` and `resources/` instead of shipping nothing, and a file that is not committed is no longer dropped silently
+- A `REPORT_PATH` of the filesystem root, the home directory or a directory that contains the working directory is now refused before the report directory is removed, so a typo cannot make the reporter delete anything but a report
 
 ## [1.3.1] - 2026-12-01
 
