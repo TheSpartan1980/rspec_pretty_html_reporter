@@ -25,6 +25,9 @@ class RspecPrettyHtmlReporter < RSpec::Core::Formatters::BaseFormatter
   RSpec::Core::Formatters.register self, :example_passed, :example_failed, :example_pending, :example_group_finished
 
   def initialize(_io_standard_out)
+    # The report directory is emptied before it is written, so a REPORT_PATH that points at the
+    # root, the home directory or the working directory has to be refused before anything runs.
+    Helpers.validate_report_path!(REPORT_PATH)
     # The theme decides which stylesheet is copied, so it has to be known before the report directory is built.
     @theme = Helpers.theme(ENV['THEME'])
     prepare_reports_dir
