@@ -56,5 +56,24 @@ RSpec.describe Oopsy do
       expect(plain_text(oopsy.highlighted_source)).to include('--->')
       expect(plain_text(oopsy.highlighted_source)).to include("raise 'kaboom'")
     end
+
+    it 'shows no source block when the file has been deleted after the run' do
+      example = build_example(exception)
+      File.delete(@source_file)
+
+      expect(described_class.new(example, @source_file).highlighted_source).to eq('')
+    end
+
+    it 'shows no source block when the line number is past the end of the file' do
+      exception.set_backtrace(["#{@source_file}:999:in 'boom'"])
+
+      expect(described_class.new(build_example(exception), @source_file).highlighted_source).to eq('')
+    end
+
+    it 'shows no source block when the backtrace line has no file' do
+      exception.set_backtrace(['<internal:kernel>:1:in boom'])
+
+      expect(described_class.new(build_example(exception), nil).highlighted_source).to eq('')
+    end
   end
 end

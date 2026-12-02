@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'spec_helper'
+require 'tmpdir'
 
 RSpec.describe Example do
   def build_example(description: 'adds numbers', status: :passed, run_time: 0.123456, metadata: {})
@@ -82,6 +83,45 @@ RSpec.describe Example do
       expect(example.spec).not_to include('#->')
       expect(plain_text(example.spec)).to include('Feature: Addition')
       expect(plain_text(example.spec)).to include('Scenario: two numbers')
+    end
+  end
+
+  describe '.load_spec_comments!' do
+    around do |example|
+      Dir.mktmpdir { |dir| @dir = dir; example.run }
+    end
+
+    def spec_example(path, line_number)
+      double('example', file_path: path, metadata: { line_number: line_number }, set_spec: nil)
+    end
+
+    it 'reads the comment lines that follow the example' do
+      path = File.join(@dir, 'spec.rb')
+      File.write(path, "it 'one' do\n  #-> Given a thing\nend\n")
+      captured = nil
+      example = double('example', file_path: path, metadata: { line_number: 1 })
+      allow(example).to receive(:set_spec) { |text| captured = text }
+
+      described_class.load_spec_comments!([example])
+
+      expect(captured).to include('Given a thing')
+    end
+
+    it 'skips a file that has been deleted' do
+      example = spec_example(File.join(@dir, 'gone_spec.rb'), 1)
+
+      expect { described_class.load_spec_comments!([example]) }.not_to raise_error
+    end
+
+    it 'skips a missing file path' do
+      expect { described_class.load_spec_comments!([spec_example(nil, 1)]) }.not_to raise_error
+    end
+
+    it 'skips a line number past the end of the file' do
+      path = File.join(@dir, 'short_spec.rb')
+      File.write(path, "it 'works' do\nend\n")
+
+      expect { described_class.load_spec_comments!([spec_example(path, 999)]) }.not_to raise_error
     end
   end
 end
