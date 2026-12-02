@@ -14,7 +14,9 @@ Gem::Specification.new do |spec|
   spec.licenses      = ['MIT']
 
   spec.required_ruby_version = '>= 3.3.0'
-  spec.files = Dir['{lib,resources,templates}/**/*', 'README*', 'LICENSE*'] & `git ls-files -z`.split("\0")
+  # Built from the tree rather than `git ls-files`: a gem built from a tarball, or from any copy
+  # without .git, would otherwise ship no files at all, and an uncommitted file would be dropped.
+  spec.files = Dir['{lib,resources,templates}/**/*', 'README*', 'LICENSE*'].select { |file| File.file?(file) }
 
   spec.add_runtime_dependency('activesupport', '>= 4.1.4', '< 9.0')
   spec.add_runtime_dependency('rouge', '~> 5.0')
