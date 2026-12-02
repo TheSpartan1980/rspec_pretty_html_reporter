@@ -34,7 +34,7 @@ or run RSpec with `--format RspecPrettyHtmlReporter` like below:
 REPORT_PATH=reports/$(date +%s) bundle exec rspec --format RspecPrettyHtmlReporter spec
 ```
 
-This will create the reports in the `reports` directory.
+This will create the reports in the `reports` directory, relative to the directory you run RSpec from.
 
 ## Parallel tests
 

@@ -1,3 +1,7 @@
+## [Unreleased]
+
+- The default report path is now relative to the working directory (`Dir.pwd`) instead of the Bundler root, and `bundler` is no longer a runtime dependency, so the reporter loads in a process that never ran `bundle exec`. A run started from a subdirectory now writes its report there rather than beside the `Gemfile`
+
 ## [1.3.1] - 2026-12-01
 
 - Added a unit test suite (`bundle exec rake spec`) and run it before Cucumber in CI; the fixture specs in `spec/` are unchanged and excluded from report generation
