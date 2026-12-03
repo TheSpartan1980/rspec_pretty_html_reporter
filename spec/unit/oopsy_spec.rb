@@ -3,7 +3,7 @@
 require_relative 'spec_helper'
 require 'tmpdir'
 
-RSpec.describe Oopsy do
+RSpec.describe RspecPrettyHtmlReporter::Oopsy do
   def build_example(exception)
     double('example', exception: exception, metadata: {})
   end

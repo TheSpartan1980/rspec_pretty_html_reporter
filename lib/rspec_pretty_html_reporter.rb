@@ -6,7 +6,7 @@ require 'active_support/inflector'
 require 'fileutils'
 require 'erb'
 require 'rspec/core'
-require 'rspec_pretty_html_reporter/example'
+require 'rspec/core/formatters/base_formatter'
 require 'rspec_pretty_html_reporter/helpers'
 require 'rspec_pretty_html_reporter/parallel'
 
@@ -177,3 +177,7 @@ class RspecPrettyHtmlReporter < RSpec::Core::Formatters::BaseFormatter
     end
   end
 end
+
+# The helper classes nest under this one, so they can only be loaded once the class exists. Loading
+# them here rather than at the top of the file keeps them out of the top-level namespace.
+require 'rspec_pretty_html_reporter/example'

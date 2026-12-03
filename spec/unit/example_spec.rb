@@ -3,7 +3,7 @@
 require_relative 'spec_helper'
 require 'tmpdir'
 
-RSpec.describe Example do
+RSpec.describe RspecPrettyHtmlReporter::Example do
   def build_example(description: 'adds numbers', status: :passed, run_time: 0.123456, metadata: {})
     execution_result = double('execution_result', run_time: run_time, status: status)
     double(
