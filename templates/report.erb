@@ -139,10 +139,10 @@
                     <div id="screenshots_<%= i + 1 %>" class="card-body" style="display:none">
                       <div class="row row-cols-3">
                         <% example.screenshots.each do |screenshot| %>
-                          <a class="text-center" href=<%= screenshot[:path] %> target="_blank">
-                            <img src=<%= screenshot[:path] %> alt="Lights" class="img" style="width:50%">
+                          <a class="text-center" href="<%= h(screenshot[:path]) %>" target="_blank">
+                            <img src="<%= h(screenshot[:path]) %>" alt="Lights" class="img" style="width:50%">
                             <div class="caption">
-                              <p><%= screenshot[:caption] %></p>
+                              <p><%= h(screenshot[:caption]) %></p>
                             </div>
                           </a>
                         <% end %>
@@ -155,7 +155,7 @@
                     <div id="screenrecord_<%= i + 1 %>" class="card-body" style="display:none">
                       <div class="row row-cols-3 mx-auto">
                         <video controls width="250">
-                          <source src=<%= example.screenrecord %> type="video/mp4">
+                          <source src="<%= h(example.screenrecord) %>" type="video/mp4">
                           Your browser does not support HTML5 video.
                         </video>
                       </div>
@@ -191,8 +191,8 @@
                     <% if example.has_failed_screenshot? %>
                       <div class="card-body">
                         <div class="row row-cols-4">
-                            <a class="text-center" href="<%= example.failed_screenshot %>" target="_blank">
-                              <img src="<%= example.failed_screenshot %>" alt="Lights" style="width:50%;height:50%">
+                            <a class="text-center" href="<%= h(example.failed_screenshot) %>" target="_blank">
+                              <img src="<%= h(example.failed_screenshot) %>" alt="Lights" style="width:50%;height:50%">
                             </a>
                         </div>
                       </div>

@@ -5,6 +5,7 @@
 - A `REPORT_PATH` of the filesystem root, the home directory or a directory that contains the working directory is now refused before the report directory is removed, so a typo cannot make the reporter delete anything but a report
 - A failing example whose backtrace points at a missing file — deleted after the run, or a gem rather than the project — no longer stops the report: the source block is left out. A line number past the end of the file, or a missing file path, is ignored the same way
 - `Example` and `Oopsy` are now `RspecPrettyHtmlReporter::Example` and `RspecPrettyHtmlReporter::Oopsy`, so requiring the reporter no longer reopens or replaces a host application's own classes with those names
+- Screenshot captions and paths, screen recording paths and failed-screenshot paths are escaped and quoted, so a caption containing markup or a path containing a quote or `&` no longer breaks the report page
 
 ## [1.3.1] - 2026-12-01
 
