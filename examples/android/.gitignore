@@ -1,5 +1,6 @@
 # Project specific
 rspec_result.html
+reports/
 
 # Generic
 .DS_Store
@@ -12,6 +13,8 @@ node_modules
 
 # Ruby
 *.gem
+# Keep the example's resolved gems reproducible; the repo ignores lockfiles globally.
+!Gemfile.lock
 *.rbc
 .bundle
 .config

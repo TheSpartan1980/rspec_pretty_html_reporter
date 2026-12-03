@@ -15,14 +15,20 @@ RSpec.configure do |config|
   config.include ::PathUtil
 
   config.before(:suite) do
+    # Appium v2 keeps the driver separate from the server; uiautomator2 must be installed.
     driver_caps = {
-      platformName: :android,
+      platformName: 'Android',
       deviceName: 'Android',
       newCommandTimeout: 9999,
-      app: app_path
+      app: app_path,
+      automationName: 'uiautomator2',
+      appPackage: 'com.vbanthia.androidsampleapp',
+      appActivity: '.MainActivity'
     }
 
-    Appium::Driver.new({caps: driver_caps}, true).start_driver
+    # `true` keeps the Appium::Driver wrapper in $driver. start_driver returns the core driver,
+    # whose object does not respond to the helper methods used by ScreenUtil.
+    Appium::Driver.new({ caps: driver_caps }, true).start_driver
   end
 
   config.before do |example|
@@ -39,6 +45,6 @@ RSpec.configure do |config|
   end
 
   config.after(:suite) do
-    $driver.driver_quit
+    $driver.driver_quit if $driver
   end
 end
