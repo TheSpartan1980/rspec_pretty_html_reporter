@@ -38,4 +38,18 @@ RSpec.describe 'loading the reporter' do
     expect(status).to be_success, output
     expect(output).to include(File.join(Dir.pwd, 'reports'))
   end
+
+  it 'keeps its helper classes out of the top-level namespace' do
+    script = <<~RUBY
+      require 'rspec_pretty_html_reporter'
+      %i[Example Oopsy].each do |name|
+        abort "\#{name} is defined at the top level" if Object.const_defined?(name)
+        abort "\#{name} is not namespaced under the reporter" unless RspecPrettyHtmlReporter.const_defined?(name)
+      end
+    RUBY
+
+    output, status = load_in_a_plain_ruby(script)
+
+    expect(status).to be_success, output
+  end
 end
