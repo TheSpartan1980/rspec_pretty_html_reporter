@@ -4,19 +4,31 @@ require 'rspec_pretty_html_reporter/oopsy'
 class Example
   def self.load_spec_comments!(examples)
     examples.group_by(&:file_path).each do |file_path, file_examples|
-      lines = File.readlines(file_path)
+      lines = source_lines(file_path)
+      next if lines.nil?
 
       file_examples.zip(file_examples.rotate).each do |ex, next_ex|
         lexically_next = next_ex &&
                          next_ex.file_path == ex.file_path &&
                          next_ex.metadata[:line_number] > ex.metadata[:line_number]
-        start_line_idx = ex.metadata[:line_number] - 1
+        start_line_idx = [ex.metadata[:line_number] - 1, 0].max
         next_start_idx = (lexically_next ? next_ex.metadata[:line_number] : lines.size) - 1
-        spec_lines = lines[start_line_idx...next_start_idx].select { |l| l.match(/#->/) }
+        spec_lines = (lines[start_line_idx...next_start_idx] || []).select { |l| l.match(/#->/) }
         ex.set_spec(spec_lines.join) unless spec_lines.empty?
       end
     end
   end
+
+  # A spec file can be missing from the machine that renders the report, for example a gem spec or a
+  # file deleted after the run. There is no comment to find, and that must not stop the report.
+  def self.source_lines(path)
+    return nil if path.nil?
+
+    File.readlines(path)
+  rescue SystemCallError
+    nil
+  end
+  private_class_method :source_lines
 
   attr_reader :example_group, :description, :full_description, :run_time, :duration, :status, :exception, :file_path,
               :metadata, :spec, :screenshots, :screenrecord, :failed_screenshot
