@@ -1,16 +1,19 @@
 {
-  "name": "rspec_html_reporter_android_example",
+  "name": "rspec_pretty_html_reporter_android_example",
   "version": "1.0.0",
-  "description": "Example explaining how to use RSpec HTML Reporter for Android",
+  "description": "Example explaining how to use RSpec Pretty HTML Reporter with Appium for Android",
   "keywords": [
     "Appium",
     "Android",
-    "RSpec HTML Reporter"
+    "RSpec Pretty HTML Reporter",
+    "BDD",
+    "Testing"
   ],
   "author": "Vishal Banthia",
   "license": "MIT",
-  "homepage": "https://github.com/vbanthia/stf-appium-example#readme",
+  "homepage": "https://github.com/TheSpartan1980/rspec_pretty_html_reporter/tree/main/examples/android",
   "dependencies": {
-    "appium": "^1.6.4"
+    "appium": "^2.15.0",
+    "appium-uiautomator2-driver": "4.0.0"
   }
 }
